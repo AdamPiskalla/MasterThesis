@@ -102,17 +102,19 @@ for s = 2:nu
     Y = Ysorted(:,1:k);
     Ritz_vals_new = Ritz_vals_sorted(1:k);
 
-    % Stopping criterion: difference of Ritz values
+    % Stopping criterion 1: difference of Ritz values
+    eps1 = 0.05;
     Ritz_diff(s-1) = norm(Ritz_vals_new-Ritz_vals_old)/norm(Ritz_vals_new);
-    stop_update_Ritz = (Ritz_diff(s-1) < 0.05);
+    stop_update_Ritz = (Ritz_diff(s-1) < eps1);
     Ritz_vals_old = Ritz_vals_new;
 
     % Update W (5.5)
     W = [W_old Pl]*Y;
     % Stopping criterion: gap between old and new deflation subspace
     if s>=3
+        eps2 = 0.2;
         subspace_diff = subspace(W_old,W);
-        stop_update_vectors = (subspace_diff < 0.2);
+        stop_update_vectors = (subspace_diff < eps2);
     end
     W_old = W;
 
