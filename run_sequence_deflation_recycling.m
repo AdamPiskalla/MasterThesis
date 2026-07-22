@@ -1,4 +1,4 @@
-function IterAll = run_sequence_basic_test(matrices,RHS)
+function IterAll = run_sequence_recycling(matrices,RHS)
 
 total = numel(matrices); % Determine the number of matrices to process
 eigvecs = cell(1, total); % Preallocate cell array for eigenvectors
@@ -79,10 +79,10 @@ for i = 1:total
 
     figure;semilogy(errclaszero,':');hold on;semilogy(errclasprev,'-.');semilogy(errdef,'--');semilogy(ErrAllApr{1,i},'-');%semilogy(ErrAllApr_old{1,i},'m-'); 
     hold off;
-    % xlabel('Iteration');
-    % ylabel('A-norm of Error');
-    %title(['Convergence for Matrix ' num2str(i) ', l = ' num2str(l)]);
-    legend('CG Zero', 'CG Prev', 'DefCG Exact', 'DefCG Approx');%,'Deflated CG Approximate Eigenvectors (old)');
+    xlabel('Iteration');
+    ylabel('A-norm of Error');
+    title(['Convergence for Matrix ' num2str(i) ', l = ' num2str(l)]);
+    legend('CG Zero', 'CG Prev', 'DefCG Exact', 'DefCG Approx');
     % if i == 7
     %     saveas(gcf, 'Figures/nerovnom_7', 'epsc');
     % end
