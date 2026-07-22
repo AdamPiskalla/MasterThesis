@@ -1,4 +1,4 @@
-function IterAll = run_sequence_recycling(matrices,RHS)
+function IterAll = run_sequence_deflation_recycling(matrices,RHS)
 
 total = numel(matrices); % Determine the number of matrices to process
 eigvecs = cell(1, total); % Preallocate cell array for eigenvectors

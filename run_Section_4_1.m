@@ -1,7 +1,12 @@
-function run_Section_4_1
-set(0,'DefaultAxesFontSize',14);
-set(0,'DefaultLineLineWidth',2);
+%% Section 4.1: Deflation of eigenvectors corresponding to smallest eigenvalues
+% Script for the numerical experiments section of Master thesis
+% Numerical Solution of a Sequence of Systems of Linear Equations
+% Bc. Adam Piskalla (Faculty of Mathematics and Physics, Charles University) 
+% Supervisor RNDr. Jan Papež, PhD. (Institute of Mathematics of the Czech
+% Academy of Sciences)
+% Prague, July 2026
 
+%% Initialize
 size_matrix = 300;
 b = randn(size_matrix,1);
 [Q,~] = qr(rand(size_matrix,size_matrix));
@@ -20,11 +25,11 @@ other_eigs = a1 + (a2-a1).*rand(num_other,1);
 spectrum_clust = [smallest_eigs';sort(other_eigs)];
 
 figure; semilogy(spectrum_clust,'k.')
-% xlabel('Index');
-% ylabel('Eigenvalue Magnitude');
-% title('Eigenvalues of Matrix A');
+xlabel('Index');
+ylabel('Eigenvalue Magnitude');
+title('Eigenvalues of the Matrix');
 grid on;
-%saveas(gcf, 'Figures/small_cluster_spectrum', 'epsc');
+
 
 % Construct matrix and compute reference solution
 A_clust = Q*diag(spectrum_clust)*Q';
@@ -65,7 +70,7 @@ title('Error Convergence of Deflated CG');
 
 lgd = legend('0', '5', num2str(k), num2str(k+5));
 title(lgd,'Number of Deflated Vectors')
-%saveas(gcf, 'Figures/small_cluster_convergence', 'epsc');
+
 
 %% Second case: uniform spectrum
 

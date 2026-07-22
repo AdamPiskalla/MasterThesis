@@ -1,6 +1,10 @@
-function run_Section_4_2
-set(0,'DefaultAxesFontSize',14);
-set(0,'DefaultLineLineWidth',2);
+%% Section 4.2: Harmonic Ritz vs. Ritz Approximation
+% Script for the numerical experiments section of Master thesis
+% Numerical Solution of a Sequence of Systems of Linear Equations
+% Bc. Adam Piskalla (Faculty of Mathematics and Physics, Charles University) 
+% Supervisor RNDr. Jan Papež, PhD. (Institute of Mathematics of the Czech
+% Academy of Sciences)
+% Prague, July 2026
 
 %% Matrix 1138 bus
 load('1138bus.mat');
@@ -16,7 +20,7 @@ k = 5;
 l = 20;
 tol = 1e-7;
 
-%% 
+%% Harmonic Ritz approximation
 [resDef1138Harm,errDef1138Harm] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,L,[],[],[],X_1138);
 figure;
 semilogy(resDef1138Harm{1,1},':'); hold on;
@@ -28,7 +32,7 @@ xlabel('Iterations');
 ylabel('Relative Residual Norm');
 title('Convergence of Deflated CG for multiple right-hand sides, 1138bus');
 
-%%
+%% Ritz appoximation
 [resDef1138Ritz,errDef1138Ritz] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,L,1,[],[],X_1138);
 
 % Compare directly harmonic Ritz and Ritz

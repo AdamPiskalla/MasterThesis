@@ -1,6 +1,10 @@
-function run_Section_4_3
-set(0,'DefaultAxesFontSize',14);
-set(0,'DefaultLineLineWidth',2);
+%% Section 4.3: Influence of Parameters k and l
+% Script for the numerical experiments section of Master thesis
+% Numerical Solution of a Sequence of Systems of Linear Equations
+% Bc. Adam Piskalla (Faculty of Mathematics and Physics, Charles University) 
+% Supervisor RNDr. Jan Papež, PhD. (Institute of Mathematics of the Czech
+% Academy of Sciences)
+% Prague, July 2026
 
 load('Trefethen_2000.mat');
 A = Problem.A;
