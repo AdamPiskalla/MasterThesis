@@ -21,7 +21,8 @@ l = 20;
 tol = 1e-7;
 
 %% Harmonic Ritz approximation
-[resDef1138Harm,errDef1138Harm] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,L,[],[],[],X_1138);
+% Compute (approximate) solutions using harmonic Ritz approximation of eigenvectors (7th input argument = 0)
+[resDef1138Harm,errDef1138Harm] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,L,0,[],[],X_1138);
 figure;
 semilogy(resDef1138Harm{1,1},':'); hold on;
 for s = 2:numRHS
@@ -30,9 +31,10 @@ end
 hold off
 xlabel('Iterations');
 ylabel('Relative Residual Norm');
-title('Convergence of Deflated CG for multiple right-hand sides, 1138bus');
+title('Convergence of Deflated CG for Multiple Right-Hand Sides, 1138bus');
 
 %% Ritz appoximation
+% Compute (approximate) solutions using Ritz approximation of eigenvectors (7th input argument = 1)
 [resDef1138Ritz,errDef1138Ritz] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,L,1,[],[],X_1138);
 
 % Compare directly harmonic Ritz and Ritz
@@ -48,8 +50,7 @@ end
 hold off;
 xlabel('Iterations');
 ylabel('A-Norm of Error');
-title('Convergence Comparison: Harmonic Ritz vs Ritz, 1138 bus');
-legend({'Harmonic Ritz', 'Ritz'}, 'Location', 'best');
+title('Convergence Comparison: Harmonic Ritz (dotted) vs Ritz (dashed), 1138 bus');
 
 %% Trefethen 2000
 load('Trefethen_2000.mat');
@@ -63,8 +64,8 @@ tol = 1e-9;
 X = A \ B;
 
 for l = [25 50]
-    [resHarm,errHarm,iterHarm] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,[],0,[],[],X);
-    [resRitz, errRitz,iterRitz] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,[],1,[],[],X);
+    [~,errHarm] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,[],0,[],[],X); % harmonic Ritz
+    [~, errRitz] = pcg_def_multiRHSopt_gap_err(A,B,tol,k,l,[],1,[],[],X); % Ritz
     figure;
     for s = [4 11 18 25]
         semilogy(errHarm{1,s},':'); hold on;
@@ -77,6 +78,5 @@ for l = [25 50]
     hold off
     xlabel('Iterations');
     ylabel('A-Norm of Error');
-    title(['Convergence Comparison: Harmonic Ritz vs Ritz, Trefethen 2000, l = ',num2str(l)]);
-    legend({'Harmonic Ritz', 'Ritz'}, 'Location', 'best');
+    title(['Convergence Comparison: Harmonic Ritz (dotted) vs Ritz (dashed), Trefethen 2000, l = ',num2str(l)]);
 end
